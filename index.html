@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Assistance System — Download</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep:    #071929;
+    --navy:    #0A2342;
+    --teal:    #028090;
+    --seafoam: #00A896;
+    --mint:    #02C39A;
+    --light:   #D6F5EF;
+    --white:   #FFFFFF;
+    --muted:   #8FB4C8;
+    --card:    #0D2D44;
+    --border:  #1A3F5C;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(7, 25, 41, 0.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo svg { width: 32px; height: 32px; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--mint); }
+  .nav-cta {
+    background: var(--teal); color: var(--white);
+    padding: 0.55rem 1.4rem; border-radius: 8px;
+    text-decoration: none; font-size: 0.875rem; font-weight: 600;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--seafoam); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 5rem;
+    overflow: hidden;
+  }
+
+  /* Animated gradient blobs */
+  .blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .blob-1 { width: 600px; height: 600px; background: var(--teal); opacity: 0.12; top: -150px; right: -100px; animation-delay: 0s; }
+  .blob-2 { width: 400px; height: 400px; background: var(--mint); opacity: 0.09; bottom: -100px; left: 200px; animation-delay: -4s; }
+  .blob-3 { width: 300px; height: 300px; background: var(--seafoam); opacity: 0.07; top: 50%; left: 55%; animation-delay: -7s; }
+
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(30px, -40px) scale(1.08); }
+  }
+
+  /* Grid lines decoration */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(2,128,144,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2,128,144,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(2,128,144,0.15);
+    border: 1px solid rgba(2,195,154,0.3);
+    color: var(--mint);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(1.3);} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 span { color: var(--mint); }
+
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--mint);
+    color: var(--deep);
+    padding: 1rem 2rem; border-radius: 12px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    box-shadow: 0 0 40px rgba(2,195,154,0.25);
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(2,195,154,0.4); background: #03d9ab; }
+  .btn-primary svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 1rem 2rem; border-radius: 12px;
+    font-weight: 500; font-size: 1rem;
+    text-decoration: none;
+    transition: border-color .2s, color .2s, transform .2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--white); transform: translateY(-3px); }
+
+  /* Version tag */
+  .version-tag {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem; color: var(--muted);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .version-tag strong { color: var(--white); }
+
+  /* Hero right visual */
+  .hero-visual {
+    position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+    z-index: 1;
+    animation: floatIn 0.8s 0.3s ease both;
+  }
+  @keyframes floatIn { from { opacity:0; transform: translateY(-40%) translateX(40px); } to { opacity:1; transform: translateY(-50%); } }
+
+  .app-window {
+    width: 380px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    animation: float 5s ease-in-out infinite alternate;
+  }
+  @keyframes float { 0%{transform:translateY(0px);} 100%{transform:translateY(-12px);} }
+
+  .app-window-bar {
+    background: var(--navy);
+    padding: 0.75rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .win-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .win-dot:nth-child(1){ background: #FF5F57; }
+  .win-dot:nth-child(2){ background: #FFBD2E; }
+  .win-dot:nth-child(3){ background: #28C840; }
+  .win-title { margin-left: auto; font-size: 0.75rem; color: var(--muted); }
+
+  .app-window-header {
+    background: var(--teal);
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .app-window-header svg { width: 24px; height: 24px; flex-shrink:0; }
+  .app-window-header span { font-family:'Syne',sans-serif; font-weight:700; font-size:0.95rem; }
+  .app-window-header .btns { margin-left:auto; display:flex; gap:0.4rem; }
+  .app-window-header .btns span {
+    background: rgba(255,255,255,0.2); border-radius:6px;
+    padding: 0.2rem 0.6rem; font-size:0.7rem;
+  }
+
+  .app-window-body { padding: 1.2rem; }
+  .app-field {
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .app-field.placeholder { color: #3a5f7a; }
+  .app-btn {
+    background: var(--teal); color: var(--white);
+    border-radius: 8px; padding: 0.65rem;
+    text-align: center; font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .app-register {
+    text-align: center; font-size: 0.75rem; color: var(--muted);
+  }
+  .app-register a { color: var(--mint); text-decoration: none; }
+  .app-footer { text-align: center; font-size: 0.65rem; color: #2a4a60; margin-top: 0.75rem; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    position: relative; z-index: 1;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; text-align: center;
+  }
+  .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 800;
+    color: var(--mint);
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; padding: 6rem 3rem; }
+  section:nth-child(even) { background: rgba(13,45,68,0.4); }
+
+  .section-eyebrow {
+    font-size: 0.75rem; font-weight: 600;
+    color: var(--mint); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); max-width: 520px; line-height: 1.7; font-weight: 300; margin-bottom: 3rem; }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gradient, linear-gradient(90deg, var(--teal), var(--mint)));
+    opacity: 0; transition: opacity .2s;
+  }
+  .feature-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .feature-card:hover::before { opacity: 1; }
+  .feat-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem; font-size: 1.4rem;
+  }
+  .feat-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.5rem; }
+  .feat-desc { font-size:0.875rem; color:var(--muted); line-height:1.6; font-weight:300; }
+
+  /* ── INSTALL SECTION ── */
+  .install-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .install-steps { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+  .install-step { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(2,128,144,0.2); border: 1px solid var(--teal);
+    color: var(--mint); font-family:'Syne',sans-serif; font-weight:800;
+    font-size:0.85rem; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:2px;
+  }
+  .step-content h4 { font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.3rem; }
+  .step-content p { font-size:0.875rem; color:var(--muted); line-height:1.6; font-weight:300; }
+  .step-content code {
+    display: inline-block;
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.2rem 0.6rem;
+    font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--mint);
+    margin-top: 0.4rem;
+  }
+
+  .install-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.4);
+    position: relative; overflow: hidden;
+  }
+  .install-card::after {
+    content: '';
+    position: absolute; bottom: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(2,195,154,0.1), transparent 70%);
+    pointer-events: none;
+  }
+  .install-os-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+  .install-card h3 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; margin-bottom:0.5rem; }
+  .install-card p { color:var(--muted); font-size:0.875rem; margin-bottom:1.5rem; font-weight:300; }
+
+  .download-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    background: linear-gradient(135deg, var(--teal), var(--mint));
+    color: var(--deep);
+    padding: 1.1rem 2rem; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 30px rgba(2,195,154,0.3);
+    margin-bottom: 1rem;
+    cursor: pointer;
+    border: none; width: 100%;
+  }
+  .download-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(2,195,154,0.45); }
+  .download-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+  .install-meta { font-size: 0.78rem; color: var(--muted); }
+  .install-meta a { color: var(--mint); text-decoration: none; }
+
+  .req-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+    margin-top: 1.5rem; text-align: left;
+  }
+  .req-item {
+    background: var(--navy); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.65rem 0.9rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  .req-item span { color: var(--mint); font-weight: 600; }
+
+  /* ── ROLES SECTION ── */
+  .roles-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .role-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .role-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .role-header {
+    padding: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .role-icon { font-size: 1.8rem; }
+  .role-name { font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem; }
+  .role-body { padding: 0 1.5rem 1.5rem; }
+  .role-items { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .role-items li {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.875rem; color: var(--muted); font-weight: 300;
+  }
+  .role-items li::before { content: '→'; color: var(--mint); font-weight: 700; }
+
+  /* ── STACK ── */
+  .stack-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem;
+  }
+  .stack-pill {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.2rem;
+    text-align: center; transition: border-color .2s, transform .2s;
+  }
+  .stack-pill:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .stack-pill .sp-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+  .stack-pill .sp-name { font-family:'Syne',sans-serif; font-weight:700; font-size:0.85rem; }
+  .stack-pill .sp-sub { font-size:0.7rem; color:var(--muted); margin-top:0.2rem; }
+
+  /* ── TEAM ── */
+  .team-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 640px;
+  }
+  .team-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.75rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .team-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .team-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem;
+    flex-shrink: 0;
+  }
+  .team-name { font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem; }
+  .team-role { font-size:0.78rem; color:var(--mint); margin-top:0.2rem; }
+  .team-id { font-size:0.72rem; color:var(--muted); margin-top:0.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative; z-index: 1;
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:0.95rem; color:var(--white); }
+  .footer-sub { font-size:0.78rem; color:var(--muted); margin-top:0.2rem; }
+  .footer-links { display:flex; gap:2rem; }
+  .footer-links a { font-size:0.8rem; color:var(--muted); text-decoration:none; transition:color .2s; }
+  .footer-links a:hover { color:var(--mint); }
+  .footer-right { font-size:0.78rem; color:var(--muted); }
+
+  /* ── DOWNLOAD MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(7,25,41,0.85);
+    backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+    max-width: 440px; width: 90%;
+    animation: modalIn 0.3s ease;
+    position: relative;
+  }
+  @keyframes modalIn { from{opacity:0;transform:scale(0.9);} to{opacity:1;transform:scale(1);} }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--navy); border: 1px solid var(--border);
+    color: var(--muted); width: 32px; height: 32px; border-radius: 8px;
+    cursor: pointer; font-size: 1rem; display:flex; align-items:center; justify-content:center;
+    transition: color .2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .modal h3 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; margin-bottom:0.5rem; }
+  .modal p { color:var(--muted); font-size:0.875rem; margin-bottom:1.5rem; font-weight:300; line-height:1.6; }
+  .modal-actions { display:flex; flex-direction:column; gap:0.75rem; }
+  .modal-btn {
+    display:flex; align-items:center; gap:0.75rem;
+    padding: 0.9rem 1.2rem; border-radius: 10px;
+    font-size:0.9rem; font-weight:600; cursor:pointer;
+    text-decoration:none; border:none; width:100%; text-align:left;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .modal-btn:hover { transform:translateY(-2px); }
+  .modal-btn.primary { background: linear-gradient(135deg, var(--teal), var(--mint)); color: var(--deep); }
+  .modal-btn.secondary { background: var(--navy); border: 1px solid var(--border); color: var(--white); }
+  .modal-btn svg { width: 20px; height: 20px; flex-shrink:0; }
+  .modal-btn .btn-sub { font-size:0.72rem; font-weight:400; opacity:0.7; margin-top:0.1rem; display:block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .install-wrapper { grid-template-columns: 1fr; }
+    .roles-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display:none; }
+    section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="40" height="40" rx="10" fill="#028090"/>
+      <path d="M20 10 C16 10 12 14 12 18 C12 26 20 31 20 31 C20 31 28 26 28 18 C28 14 24 10 20 10Z" fill="white" opacity="0.2"/>
+      <polyline points="11,20 15,20 17,15 20,25 23,17 25,20 29,20" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    Health Assistance System
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#roles">Roles</a>
+    <a href="#stack">Stack</a>
+    <a href="#team">Team</a>
+  </div>
+  <a href="#install" class="nav-cta">Download</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span> v1.0.0 · Now Available</div>
+    <h1>Your Digital<br><span>Health</span><br>Companion</h1>
+    <p>A full-stack JavaFX desktop application providing intelligent, accessible, and personalised health management tools — empowering communities with real-time health assistance.</p>
+    <div class="hero-actions">
+      <a href="#install" class="btn-primary" onclick="openModal(event)">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Download for Windows
+      </a>
+      <a href="#features" class="btn-secondary">
+        Explore Features →
+      </a>
+    </div>
+    <div class="version-tag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Released <strong>May 2026</strong> &nbsp;·&nbsp; ICT2223 · Group 32
+    </div>
+  </div>
+
+  <!-- App mockup -->
+  <div class="hero-visual">
+    <div class="app-window">
+      <div class="app-window-bar">
+        <div class="win-dot"></div>
+        <div class="win-dot"></div>
+        <div class="win-dot"></div>
+        <span class="win-title">Health Assistance System</span>
+      </div>
+      <div class="app-window-header">
+        <svg viewBox="0 0 40 40" fill="none"><polyline points="11,20 15,20 17,15 20,25 23,17 25,20 29,20" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <span>Health Assistance System</span>
+        <div class="btns"><span>Fullscreen</span><span>Exit</span></div>
+      </div>
+      <div class="app-window-body">
+        <div class="app-field placeholder">Username</div>
+        <div class="app-field placeholder">Password</div>
+        <div class="app-btn">Login</div>
+        <div class="app-register">No account yet? <a href="#">Register</a></div>
+        <div class="app-footer">© 2025 Health System</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div><div class="stat-val">6</div><div class="stat-label">Agile Sprints</div></div>
+  <div><div class="stat-val">12</div><div class="stat-label">User Stories</div></div>
+  <div><div class="stat-val">3</div><div class="stat-label">Role Dashboards</div></div>
+  <div><div class="stat-val">MVC</div><div class="stat-label">Architecture</div></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-eyebrow">What It Does</div>
+  <h2 class="section-title">Everything you need<br>in one platform</h2>
+  <p class="section-sub">Built with JavaFX and a layered MVC architecture, the Health Assistance System delivers a complete digital health experience.</p>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon" style="background:rgba(229,57,53,0.15);">🔐</div>
+      <div class="feat-title">Role-Based Authentication</div>
+      <div class="feat-desc">Secure login with distinct dashboards for Patients, Doctors, and Admins. Input validation and session management built in.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:rgba(2,195,154,0.15);">📅</div>
+      <div class="feat-title">Appointment Management</div>
+      <div class="feat-desc">Full CRUD operations with conflict detection, expiration tracking, and slot reactivation. Automated status updates.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:rgba(243,156,18,0.15);">🔔</div>
+      <div class="feat-title">Smart Reminders</div>
+      <div class="feat-desc">Background daemon thread monitors upcoming appointments and medications, triggering JavaFX popup alerts with audio playback.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:rgba(52,152,219,0.15);">🩺</div>
+      <div class="feat-title">Symptom Checker</div>
+      <div class="feat-desc">Enter symptoms and receive possible condition matches powered by a curated medical knowledge base.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:rgba(155,89,182,0.15);">📋</div>
+      <div class="feat-title">Health Records</div>
+      <div class="feat-desc">Persistent patient data, medical records, and prescriptions managed through DAO classes with MySQL storage.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon" style="background:rgba(39,174,96,0.15);">💊</div>
+      <div class="feat-title">Medication Tracking</div>
+      <div class="feat-desc">Log medications with dosage and frequency. Set reminders and track adherence over time directly from your dashboard.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section id="install">
+  <div class="section-eyebrow">Get Started</div>
+  <h2 class="section-title">Install in minutes</h2>
+  <p class="section-sub">Download the installer and follow the setup steps. Requires Java 17+ and MySQL 8 to run locally.</p>
+
+  <div class="install-wrapper">
+    <div>
+      <ol class="install-steps">
+        <li class="install-step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Download the Installer</h4>
+            <p>Click the Windows installer button and save the <code>.exe</code> file to your machine.</p>
+          </div>
+        </li>
+        <li class="install-step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Install Prerequisites</h4>
+            <p>Ensure Java 24+ and MySQL 8 are installed. The installer will guide you through configuration.</p>
+            <code>java -version</code>
+          </div>
+        </li>
+        
+        <li class="install-step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Launch the App</h4>
+            <p>Double-click the desktop shortcut or run the executable to launch the Health Assistance System.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="install-card">
+      <div class="install-os-icon">🪟</div>
+      <h3>Windows Versions</h3>
+      <p>Download for Windows 10 and Windows 11 (64-bit). Choose between online or offline depending on your needs.</p>
+
+      <button class="download-btn" onclick="openModal()" style="background: linear-gradient(135deg, var(--teal), var(--mint));">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Download Now
+      </button>
+
+      <div class="install-meta">
+        <strong>Online Version 1.0.0</strong> &nbsp;·&nbsp; ~14 MB &nbsp;·&nbsp; Cloud-enabled
+      </div>
+      <div class="install-meta" style="margin-bottom: 1.5rem;">
+        <strong>Offline Version 1.0.0</strong> &nbsp;·&nbsp; ~12 MB &nbsp;·&nbsp; Standalone
+      </div>
+
+      <div class="install-meta">
+        <a href="https://github.com/Kynmmarshall/HealthAssistanceSystem" target="_blank">View on GitHub →</a>
+      </div>
+
+      <div class="req-grid">
+        <div class="req-item">🖥️ <div><span>Windows</span><br>10 / 11 x64</div></div>
+        <div class="req-item">☕ <div><span>Java</span><br>17 or higher</div></div>
+        <div class="req-item">🗄️ <div><span>MySQL</span><br>8.0+</div></div>
+        <div class="req-item">💾 <div><span>RAM</span><br>512 MB min</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles">
+  <div class="section-eyebrow">User Access</div>
+  <h2 class="section-title">Built for every<br>stakeholder</h2>
+  <p class="section-sub">Three tailored dashboards ensure every user sees exactly what they need — nothing more, nothing less.</p>
+
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-header" style="background:rgba(52,152,219,0.1); border-bottom:1px solid var(--border);">
+        <div class="role-icon">🧑‍⚕️</div>
+        <div>
+          <div class="role-name">Patient</div>
+          <div style="font-size:0.75rem;color:var(--muted);">Standard access</div>
+        </div>
+      </div>
+      <div class="role-body" style="padding-top:1.2rem;">
+        <ul class="role-items">
+          <li>Register and log in securely</li>
+          <li>Check symptoms & get suggestions</li>
+          <li>Book and manage appointments</li>
+          <li>View personal health dashboard</li>
+          <li>Set medication reminders</li>
+          <li>Browse health education library</li>
+          <li>Access emergency contacts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header" style="background:rgba(2,168,150,0.1); border-bottom:1px solid var(--border);">
+        <div class="role-icon">👨‍⚕️</div>
+        <div>
+          <div class="role-name">Doctor</div>
+          <div style="font-size:0.75rem;color:var(--muted);">Clinical access</div>
+        </div>
+      </div>
+      <div class="role-body" style="padding-top:1.2rem;">
+        <ul class="role-items">
+          <li>Manage appointment schedule</li>
+          <li>View and update patient records</li>
+          <li>Create health records & diagnoses</li>
+          <li>Write prescriptions</li>
+          <li>Update availability slots</li>
+          <li>Clinical overview dashboard</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header" style="background:rgba(155,89,182,0.1); border-bottom:1px solid var(--border);">
+        <div class="role-icon">🛡️</div>
+        <div>
+          <div class="role-name">Admin</div>
+          <div style="font-size:0.75rem;color:var(--muted);">Full system control</div>
+        </div>
+      </div>
+      <div class="role-body" style="padding-top:1.2rem;">
+        <ul class="role-items">
+          <li>Manage all users and profiles</li>
+          <li>Add, edit or remove patients</li>
+          <li>Manage doctor accounts</li>
+          <li>Oversee all appointments</li>
+          <li>View health records system-wide</li>
+          <li>System configuration & analytics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="section-eyebrow">Under the Hood</div>
+  <h2 class="section-title">Technology Stack</h2>
+  <p class="section-sub">Engineered with industry-standard Java technologies following a clean, maintainable layered MVC architecture.</p>
+
+  <div class="stack-grid">
+    <div class="stack-pill">
+      <div class="sp-icon">☕</div>
+      <div class="sp-name">Java 17</div>
+      <div class="sp-sub">Core language</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">🎨</div>
+      <div class="sp-name">JavaFX</div>
+      <div class="sp-sub">UI framework</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">📄</div>
+      <div class="sp-name">FXML</div>
+      <div class="sp-sub">Layout markup</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">💅</div>
+      <div class="sp-name">CSS</div>
+      <div class="sp-sub">Styling & themes</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">🗄️</div>
+      <div class="sp-name">MySQL 8</div>
+      <div class="sp-sub">Database</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">🔌</div>
+      <div class="sp-name">JDBC / DAO</div>
+      <div class="sp-sub">Data access</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">🏗️</div>
+      <div class="sp-name">MVC</div>
+      <div class="sp-sub">Architecture</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">🐙</div>
+      <div class="sp-name">Git + GitHub</div>
+      <div class="sp-sub">Version control</div>
+    </div>
+    <div class="stack-pill">
+      <div class="sp-icon">🔄</div>
+      <div class="sp-name">Scrum</div>
+      <div class="sp-sub">Methodology</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-eyebrow">The Builders</div>
+  <h2 class="section-title">Meet the Team</h2>
+  <p class="section-sub">Group 32 · ICT2223 Java Programming 2 · Academic Year 2024/2025</p>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#028090,#02C39A);color:white;">KY</div>
+      <div>
+        <div class="team-name">Kamdeu Yamdjeuson<br>Neil Marshall</div>
+        <div class="team-role">Scrum Master · Backend Dev</div>
+        <div class="team-id">ICTU20241386</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#9B59B6,#3498DB);color:white;">LP</div>
+      <div>
+        <div class="team-name">Lemma Precious</div>
+        <div class="team-role">Product Owner · UI Dev</div>
+        <div class="team-id">ICTU20241658</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top:2rem; font-size:0.875rem; color:var(--muted);">Supervised by <strong style="color:var(--white);">Mughe Godlove</strong> · Department of Computer Science</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Health Assistance System</div>
+    <div class="footer-sub">ICT2223 · Group 32 · Academic Year 2024/2025</div>
+  </div>
+  <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/Kynmmarshall/HealthAssistanceSystem" target="_blank">GitHub</a>
+  </div>
+  <div class="footer-right">© 2025 Health Assistance System. Built with ☕ Java.</div>
+</footer>
+
+<!-- DOWNLOAD MODAL -->
+<div class="modal-overlay" id="downloadModal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('downloadModal').classList.remove('open')">✕</button>
+    <div class="modal-icon">🪟</div>
+    <h3>Download Health Assistance System</h3>
+    <p>Choose your preferred version. Both installers bundle all required dependencies. Make sure MySQL 8 is installed before running the app.</p>
+    <div class="modal-actions">
+      <a class="modal-btn primary" href="HealthAssistantOnline.exe" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 13H4v-2h16v2zm-3-7h-2V4h-2v2h-2v2h2v2h2V6h2V6z"/></svg>
+        <div>
+          Download Online Version
+          <span class="btn-sub">Cloud-enabled · Real-time sync · ~14 MB</span>
+        </div>
+      </a>
+      <a class="modal-btn primary" href="HealthAssistantOffline.exe" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        <div>
+          Download Offline Version
+          <span class="btn-sub">Standalone · No internet required · ~12 MB</span>
+        </div>
+      </a>
+      <a class="modal-btn secondary" href="https://github.com/Kynmmarshall/HealthAssistanceSystem" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <div>
+          View Source on GitHub
+          <span class="btn-sub">Clone or browse the repository</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(e) {
+    if (e) e.preventDefault();
+    document.getElementById('downloadModal').classList.add('open');
+  }
+  function closeModal(e) {
+    if (e.target === document.getElementById('downloadModal')) {
+      document.getElementById('downloadModal').classList.remove('open');
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('downloadModal').classList.remove('open');
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .role-card, .stack-pill, .team-card, .install-step').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
